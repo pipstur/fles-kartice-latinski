@@ -18,7 +18,11 @@ export function Login() {
       const { error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) setMessage({ kind: 'error', text: 'Pogrešan email ili lozinka.' })
     } else {
-      const { data, error } = await supabase.auth.signUp({ email, password })
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: window.location.origin + import.meta.env.BASE_URL },
+      })
       if (error) setMessage({ kind: 'error', text: error.message })
       else if (!data.session) setMessage({ kind: 'info', text: 'Proveri email i potvrdi nalog, pa se prijavi.' })
     }
